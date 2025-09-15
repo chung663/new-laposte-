@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laposte.net Login</title>
+  <link rel="stylesheet" href="style.css"> <!-- Link to external CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  <link href="data:image/png;base64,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" rel="shortcut icon" type="image/ico" /><script></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fc0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: none;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo img {
+      max-width: 150px;
+    }
+    input[type="email"], input[type="password"] {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .toggle-container input {
+      margin-right: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background-color: #00f;
+      color: #fff;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .links {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #00f;
+    }
+    .links a {
+      color: #00f;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://www.laposte.fr/ecom/occ/smartedit/medias/sys_master/root/h37/h68/11600005136414/logo_la-poste-net/logo-la-poste-net.svg" alt="laposte.net">
+    </div>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Adresse mail" required>
+      <input type="password" id="password" placeholder="Mot de passe" required>
+      <div class="toggle-container">
+        <input type="checkbox" id="stayConnected">
+        <label for="stayConnected">Rester connecté</label>
+      </div>
+      <button type="submit">Se connecter</button>
+    </form>
+    <div class="links">
+      <a href="#">Mot de passe oublié</a> | 
+      <a href="#">Besoin d'aide ?</a> | 
+      <a href="#">Données personnelles</a>
+    </div>
+  </div>
+</body>
+</html>
+
+  <script src="script.js"></script> <!-- Separate JavaScript -->
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  const email = params.get('email');
+  if (email) {
+    document.getElementById("email").value = decodeURIComponent(email);
+  }
+</script>
+</body>
+</html>
